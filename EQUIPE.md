@@ -22,7 +22,6 @@
 #### -module modele/: données de l'histogramme (occupatiosDuMois)
 #### -module modele/: sauvegarde et relecture des données 
 #### -tests/: test console (S1: 10 étapes,étendu en S3 aux cautions et retours)
-#### -README.md
 #### -Zip de livraison et release v1.0
 #### -Lien de la video dans le README
 
