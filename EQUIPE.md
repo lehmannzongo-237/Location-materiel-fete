@@ -1,9 +1,14 @@
-# Equipe AN1-24 : La location de materiels de fete
+# Équipe AN1-24 : La location de matériels de fête
 
 ## Membres
-|NOM                  |        	Pseudo GitHub      |	Matricule	        |     Rôle principale        |
 
-|ZONGO ZONGO BENJAMIN |      Lehmannzongo-237	     |       26Q142	      |                            |
-        JUNIOR                   
-| NIMOCK-YIE RICHELLE |        rosenimock          |	     26Q119	      |                            |
+NOM : ZONGO ZONGO BENJAMIN JUNIOR
+Pseudo GitHub: lehmannzongo-237
+Matricule: 26Q142
+Rôle principal:
+
+NOM: NIMOCK-YIE RICHELLE
+Pseudo GitHub: rosenimock
+Matricule: 26Q119
+Rôle principal:
 
