@@ -1,0 +1,81 @@
+#include "Planning.h"
+#include <algorithm>
+
+Planning::~Planning()
+{
+    for (Reservation* r : m_reservations) delete r;
+    for (Article* a : m_articles) delete a;
+}
+
+Article* Planning::ajouterArticle(Article* a)
+{
+    m_articles.push_back(a);
+    return a;
+}
+
+
+int Planning::occupation(const Article* a, int jour) const
+{
+    int total = 0;
+    for (const Reservation* r : m_reservations)
+        if (r->article == a && jour >= r->debut && jour <= r->fin)
+            total += r->quantite;
+    return total;
+}
+
+int Planning::disponible(const Article* a, int debut, int fin) const
+{
+    int pire = a->stockTotal();
+    for (int j = debut; j <= fin; ++j)
+        pire = std::min(pire, a->stockTotal() - occupation(a, j));
+    return pire;
+}
+
+ResultatReservation Planning::reserver(Article* a, int quantite, int debut, int fin, int caution)
+{
+    ResultatReservation res = {0, 0, quantite};
+    if (a->type() == TypeArticle::Consommable || quantite <= 0 || fin < debut)
+        return res;
+
+    int dispo = std::max(0, disponible(a, debut, fin));
+    int accordee = std::min(quantite, dispo);
+    res.accordee = accordee;
+    res.manquant = quantite - accordee;
+    if (accordee > 0) {
+        Reservation* r = new Reservation{m_prochainId++, a, accordee, debut, fin, caution, false};
+        m_reservations.push_back(r);
+        res.id = r->id;
+    }
+    return res;
+}
+
+bool Planning::annuler(int idReservation)
+{
+    for (size_t i = 0; i < m_reservations.size(); ++i) {
+        if (m_reservations[i]->id == idReservation) {
+            delete m_reservations[i];
+            m_reservations.erase(m_reservations.begin() + i);
+            return true;
+        }
+    }
+    return false;
+}
+
+int Planning::retourner(int idReservation, int retenue)
+{
+    for (Reservation* r : m_reservations) {
+        if (r->id == idReservation) {
+            r->retournee = true;
+            return std::max(0, r->caution - retenue);
+        }
+    }
+    return -1;
+}
+
+bool Planning::vendre(Article* a, int quantite)
+{
+    if (a->type() != TypeArticle::Consommable || quantite <= 0 || quantite > a->stockTotal())
+        return false;
+    a->retirerDuStock(quantite);
+    return true;
+}

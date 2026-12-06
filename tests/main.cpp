@@ -1,0 +1,68 @@
+#include <cstdio>
+#include "../modele/Planning.h"
+#include "../modele/ArticleUnite.h"
+#include "../modele/ArticleLot.h"
+#include "../modele/ArticleConsommable.h"
+
+static int g_reussies = 0;
+static int g_total = 0;
+
+static void verifier(const char* etape, long attendu, long obtenu)
+{
+    ++g_total;
+    if (attendu == obtenu) {
+        ++g_reussies;
+        std::printf("[OK]    %s\n", etape);
+    } else {
+        std::printf("[ECHEC] %s : attendu %ld, obtenu %ld\n", etape, attendu, obtenu);
+    }
+}
+
+int main()
+{
+    Planning p;
+    
+    Article* chaises = p.ajouterArticle(new ArticleUnite("Chaise", 50));
+    Article* tables = p.ajouterArticle(new ArticleUnite("Table", 10));
+    ArticleLot* baches = new ArticleLot("Bache", 5, 4);
+    p.ajouterArticle(baches);
+    Article* gobelets = p.ajouterArticle(new ArticleConsommable("Gobelet", 100));
+    verifier("1. quatre articles crees", 4, p.nombreArticles());
+
+    ResultatReservation r1 = p.reserver(chaises, 20, 10, 12);
+    verifier("2. 20 chaises accordees", 20, r1.accordee);
+    verifier("2. reste 30 chaises sur 10-12", 30, p.disponible(chaises, 10, 12));
+
+    ResultatReservation r2 = p.reserver(chaises, 40, 11, 13);
+    verifier("3. accordees (partiel)", 30, r2.accordee);
+    verifier("3. manquantes", 10, r2.manquant);
+
+    verifier("4. dispo 10-13 = jour le plus charge", 0, p.disponible(chaises, 10, 13));
+    verifier("4. dispo du seul jour 10", 30, p.disponible(chaises, 10, 10));
+
+    p.annuler(r1.id);
+    verifier("5. dispo 10-13 apres annulation", 20, p.disponible(chaises, 10, 13));
+    verifier("5. une reservation restante", 1, p.nombreReservations());
+
+    ResultatReservation r3 = p.reserver(baches, 2, 10, 12);
+    verifier("6. lots de baches restants", 3, p.disponible(baches, 10, 12));
+    verifier("6. pieces louees (2 lots x 4)", 8, r3.accordee * baches->piecesParLot());
+    
+    p.vendre(gobelets, 30);
+    verifier("7. gobelets restants", 70, gobelets->stockTotal());
+    verifier("7. vente refusee si trop grande", 0, p.vendre(gobelets, 500) ? 1 : 0);
+
+    ResultatReservation r4 = p.reserver(tables, 3, 20, 21, 150);
+    verifier("8. caution rendue sans retenue", 150, p.retourner(r4.id, 0));
+    ResultatReservation r5 = p.reserver(tables, 1, 22, 22, 150);
+    verifier("8. caution rendue avec casse de 40", 110, p.retourner(r5.id, 40));
+
+    verifier("9. occupation chaises jour 10", 0, p.occupation(chaises, 10));
+    verifier("9. occupation chaises jour 11", 30, p.occupation(chaises, 11));
+
+    p.annuler(r2.id); p.annuler(r3.id); p.annuler(r4.id); p.annuler(r5.id);
+    verifier("10. plus aucune reservation", 0, p.nombreReservations());
+
+    std::printf("\n%d verifications sur %d reussies\n", g_reussies, g_total);
+    return (g_reussies == g_total) ? 0 : 1;
+};
