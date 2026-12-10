@@ -6,7 +6,7 @@ with workspace("Festimboa"):
     RegisterJengaGlobalToolchains()
     configurations(["Debug", "Release"])
     targetoses([TargetOS.WINDOWS])
-    targetarchs([TargetArch.X86_64])
+    targetarchs([TargetArch.X86_64, TargetArch.ARM])
 
     # La logique : aucune fenetre, aucun include du kit Nkentseu
     with project("Modele"):
@@ -33,5 +33,3 @@ with workspace("Festimboa"):
 
         with filter("system:Windows"):
             usetoolchain("clang-mingw")
-    startproject("Tests")
-    androidsdkpath("gtgit statutsggit addFestimboa.jenga .gitignoreit cgit  comgit add .gitignore Festimboa.jengamit nga : projets : projet Mode\"lT set Tests, test console qui passe\"ace Jenga : projet console qui passe\"t console qui passe\"")
