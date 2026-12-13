@@ -28,6 +28,10 @@ public:
 
     int nombreReservations() const { return (int)m_reservations.size(); }
     int nombreArticles() const { return (int)m_articles.size(); }
+const Article* article(int index) const {
+        if (index < 0 || index >= (int)m_articles.size()) return nullptr;
+        return m_articles[index];
+    }
 
 private:
     std::vector<Article*> m_articles;
