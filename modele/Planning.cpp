@@ -77,5 +77,12 @@ bool Planning::vendre(Article* a, int quantite)
     if (a->type() != TypeArticle::Consommable || quantite <= 0 || quantite > a->stockTotal())
         return false;
     a->retirerDuStock(quantite);
-    return true;
+return true;
+}
+std::vector<int> Planning::occupationDuMois(const Article* a, int premierJour, int nbJours) const
+{
+    std::vector<int> jours;
+    for (int i = 0; i < nbJours; ++i)
+        jours.push_back(occupation(a, premierJour + i));
+    return jours;
 }

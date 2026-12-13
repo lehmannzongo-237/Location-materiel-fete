@@ -59,6 +59,15 @@ int main()
 
     verifier("9. occupation chaises jour 10", 0, p.occupation(chaises, 10));
     verifier("9. occupation chaises jour 11", 30, p.occupation(chaises, 11));
+    
+    verifier("9. articles() liste les 4 articles", 4, (long)p.articles().size());
+    verifier("9. reservations() liste les 4 reservations", 4, (long)p.reservations().size());
+    verifier("9. premier article = Chaise", 1, p.articles()[0]->nom() == "Chaise" ? 1 : 0);
+    std::vector<int> mois = p.occupationDuMois(chaises, 10, 5);
+    verifier("9. occupationDuMois : 5 jours", 5, (long)mois.size());
+    verifier("9. occupationDuMois : jour 10", 0, mois[0]);
+    verifier("9. occupationDuMois : jour 11", 30, mois[1]);
+    verifier("9. occupationDuMois : jour 14", 0, mois[4]);
 
     p.annuler(r2.id); p.annuler(r3.id); p.annuler(r4.id); p.annuler(r5.id);
     verifier("10. plus aucune reservation", 0, p.nombreReservations());

@@ -20,6 +20,7 @@ public:
 
     int disponible(const Article* a, int debut, int fin) const;
     int occupation(const Article* a, int jour) const;
+    std::vector<int> occupationDuMois(const Article* a, int premierJour, int nbJours) const;
 
     ResultatReservation reserver(Article* a, int quantite, int debut, int fin, int caution = 0);
     bool annuler(int idReservation);
@@ -28,6 +29,8 @@ public:
 
     int nombreReservations() const { return (int)m_reservations.size(); }
     int nombreArticles() const { return (int)m_articles.size(); }
+    const std::vector<Article*>& articles() const{ return m_articles;}
+    const std::vector<Reservation*>& reservations() const{ return m_reservations;}
 
 private:
     std::vector<Article*> m_articles;
