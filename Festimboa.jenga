@@ -33,5 +33,21 @@ with workspace("Festimboa"):
 
         with filter("system:Windows"):
             usetoolchain("clang-mingw")
+
+# L'ecran : fenetre et accueil
+    with project("Ecran"):
+        windowedapp()
+        language("C++")
+        cppdialect("C++17")
+        location("ecran")
+        files(["*.cpp"])
+        includedirs(["../modele"])
+        links(["Modele"])
+        dependson(["Modele"])
+        usenkcanvas()   # en-tetes et bibliotheques du kit
+
+        with filter("system:Windows"):
+            usetoolchain("clang-mingw")
+
     startproject("Tests")
     androidsdkpath("gtgit statutsggit addFestimboa.jenga .gitignoreit cgit  comgit add .gitignore Festimboa.jengamit nga : projets : projet Mode\"lT set Tests, test console qui passe\"ace Jenga : projet console qui passe\"t console qui passe\"")
