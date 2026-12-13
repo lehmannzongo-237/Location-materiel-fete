@@ -32,6 +32,12 @@ const Article* article(int index) const {
         if (index < 0 || index >= (int)m_articles.size()) return nullptr;
         return m_articles[index];
     }
+std::vector<int> occupationDuMois(const Article* a, int premierJour, int nbJours) const {
+        std::vector<int> resultat;
+        for (int j = 0; j < nbJours; ++j)
+            resultat.push_back(occupation(a, premierJour + j));
+        return resultat;
+    }
 
 private:
     std::vector<Article*> m_articles;
