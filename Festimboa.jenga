@@ -50,4 +50,4 @@ with workspace("Festimboa"):
             usetoolchain("clang-mingw")
 
     startproject("Tests")
-    androidsdkpath("gtgit statutsggit addFestimboa.jenga .gitignoreit cgit  comgit add .gitignore Festimboa.jengamit nga : projets : projet Mode\"lT set Tests, test console qui passe\"ace Jenga : projet console qui passe\"t console qui passe\"")
+    
