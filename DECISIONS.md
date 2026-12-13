@@ -12,4 +12,14 @@
   pouvons nous répartir les fichiers sans nous gêner. Les classes dont nous
   n'avons pas besoin cette semaine (Caution, Retour, Sauvegarde, Statistiques)
   restent vides, et nous les remplirons aux jalons suivants.
-  
+
+
+# Décision : Planning expose des accesseurs en lecture pour l'écran
+
+## semaine 2
+
+- **Contexte** : le module Ecran doit afficher de vraies données (articles, stocks)
+ sans modifier le modèle.
+- **Décision** : Planning fournit des accesseurs en lecture seule (liste des articles, noms, stocks)
+  et une fonction occupationDuMois pour l'histogramme.
+- **Raison** : l'écran ne dépend que de ces appels, donc le modèle reste testable en console sans fenêtre.
