@@ -1,0 +1,44 @@
+#include "NKWindow/NKMain.h"
+#include "NKWindow/Core/NkWindow.h"
+#include "NKWindow/Core/NkWindowConfig.h"
+#include "NKEvent/NkWindowEvent.h"
+#include "NKTime/NkClock.h"
+#include "NKLogger/NkLog.h"
+#include "Planning.h"
+
+using namespace nkentseu;
+
+static void ConfigurerApplication(NkAppData &donnees) {
+    donnees.appName = "Festimboa";
+}
+NK_REGISTER_ENTRY_APPDATA_UPDATER(ConfigurerApplication)
+
+int nkmain(const NkEntryState &etat) {
+    NkWindowConfig config;
+    config.title = "Festimboa : location de matériel";
+    config.width = 960;
+    config.height = 540;
+    config.centered = true;
+    config.resizable = true;
+    config.bgColor = 0x1E3A5FFF;
+
+    NkWindow fenetre(config);
+    if (!fenetre.IsValid()) {
+        logger.Error("[Ecran] La fenêtre n'a pas pu être créée.");
+        return 1;
+    }
+
+    bool continuer = true;
+    NkEventSystem &evenements = NkEvents();
+    evenements.AddEventCallback<NkWindowCloseEvent>([&](NkWindowCloseEvent *) {
+        continuer = false;
+    });
+
+    while (continuer && fenetre.IsOpen()) {
+        evenements.PollEvents();
+        NkClock::Sleep((int64)10);
+    }
+
+    fenetre.Close();
+    return 0;
+}
