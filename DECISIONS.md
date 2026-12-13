@@ -16,7 +16,8 @@
 
 
 
-  ## Semaine 2 : Planning lisible par l'écran
+
+## Semaine 2 : Planning lisible par l'écran
 
 ### 1 : Planning expose des accesseurs en lecture seule
 - **Contexte** : l'écran doit afficher de vraies données (noms et stocks des articles) sans pouvoir modifier le modèle.
