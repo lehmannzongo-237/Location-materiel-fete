@@ -15,12 +15,21 @@
   restent vides, et nous les remplirons aux jalons suivants.
 
 
-## semaine 2
 
-### Planning expose des accesseurs en lecture pour l'écran
 
-- **Contexte** : le module Ecran doit afficher de vraies données (articles, stocks)
- sans modifier le modèle.
-- **Décision** : Planning fournit des accesseurs en lecture seule (liste des articles, noms, stocks)
-  et une fonction occupationDuMois pour l'histogramme.
-- **Raison** : l'écran ne dépend que de ces appels, donc le modèle reste testable en console sans fenêtre.
+## Semaine 2 : Planning lisible par l'écran
+
+### 1 : Planning expose des accesseurs en lecture seule
+- **Contexte** : l'écran doit afficher de vraies données (noms et stocks des articles) sans pouvoir modifier le modèle.
+- **Décision** : ajout de article(int index) dans Planning.h, qui renvoie un const Article* (ou nullptr si l'index n'existe pas). nombreArticles() existait déjà. Le nom et le stock se lisent avec nom() et stockTotal().
+- **Raison** : l'écran ne dépend que de ces appels, et m_articles reste privé.
+
+### 2 : occupationDuMois est dans Planning
+- **Contexte** : l'histogramme (S3) a besoin de l'occupation de chaque jour du mois.
+- **Décision** : occupationDuMois(a, premierJour, nbJours) appelle occupation jour par jour et renvoie un std::vector<int>.
+- **Raison** : la logique reste dans le modèle, testable en console sans fenêtre. L'écran n'a plus qu'à dessiner les barres.
+
+### 3 : l'écran est un projet Jenga séparé
+- **Contexte** : la fenêtre utilise le kit NKCanvas, que la logique ne doit pas connaître.
+- **Décision** : projet Ecran (dossier ecran/), qui dépend de Modele et du kit. Modele n'inclut rien du kit. Point de départ : la première fenêtre du cours Nkentseu.
+- **Raison** : séparer la logique (testée en console) et l'affichage.

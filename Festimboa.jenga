@@ -32,4 +32,19 @@ with workspace("Festimboa"):
         dependson(["Modele"])
 
         with filter("system:Windows"):
-            usetoolchain("clang-mingw")
+usetoolchain("clang-mingw")
+
+# L'ecran : fenetre et accueil
+with project("Ecran"):
+windowedapp()
+language("C++")
+cppdialect("C++17")
+location("ecran")
+files(["*.cpp"])
+includedirs(["../modele"])
+links(["Modele"])
+dependson(["Modele"])
+usenkcanvas()   # en-tetes et bibliotheques du kit
+
+with filter("system:Windows"):
+usetoolchain("clang-mingw")
