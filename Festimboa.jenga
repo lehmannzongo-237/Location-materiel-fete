@@ -6,7 +6,8 @@ with workspace("Festimboa"):
     RegisterJengaGlobalToolchains()
     configurations(["Debug", "Release"])
     targetoses([TargetOS.WINDOWS])
-    targetarchs([TargetArch.X86_64, TargetArch.ARM])
+    targetarchs([TargetArch.X86_64])
+    startproject("Tests")
 
     # La logique : aucune fenetre, aucun include du kit Nkentseu
     with project("Modele"):
@@ -32,19 +33,19 @@ with workspace("Festimboa"):
         dependson(["Modele"])
 
         with filter("system:Windows"):
-usetoolchain("clang-mingw")
+            usetoolchain("clang-mingw")
 
-# L'ecran : fenetre et accueil
-with project("Ecran"):
-windowedapp()
-language("C++")
-cppdialect("C++17")
-location("ecran")
-files(["*.cpp"])
-includedirs(["../modele"])
-links(["Modele"])
-dependson(["Modele"])
-usenkcanvas()   # en-tetes et bibliotheques du kit
+    # L'ecran : fenetre et accueil
+    with project("Ecran"):
+        windowedapp()
+        language("C++")
+        cppdialect("C++17")
+        location("ecran")
+        files(["*.cpp"])
+        includedirs(["../modele"])
+        links(["Modele"])
+        dependson(["Modele"])
+         # usenkcanvas()   # en-tetes et bibliotheques du kit
 
-with filter("system:Windows"):
-usetoolchain("clang-mingw")
+        with filter("system:Windows"):
+            usetoolchain("clang-mingw")
