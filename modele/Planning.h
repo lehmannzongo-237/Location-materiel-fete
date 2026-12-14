@@ -4,9 +4,9 @@
 #include <vector>
 
 struct ResultatReservation {
-    int id;      
-    int accordee;   
-    int manquant;   
+    int id;
+    int accordee;
+    int manquant;
 };
 
 class Planning {
@@ -16,7 +16,7 @@ public:
     Planning(const Planning&) = delete;
     Planning& operator=(const Planning&) = delete;
 
-    Article* ajouterArticle(Article* a);   
+    Article* ajouterArticle(Article* a);
 
     int disponible(const Article* a, int debut, int fin) const;
     int occupation(const Article* a, int jour) const;
@@ -24,16 +24,23 @@ public:
 
     ResultatReservation reserver(Article* a, int quantite, int debut, int fin, int caution = 0);
     bool annuler(int idReservation);
-    int retourner(int idReservation, int retenue); 
-    bool vendre(Article* a, int quantite);          
+    int retourner(int idReservation, int retenue);
+    bool vendre(Article* a, int quantite);
 
     int nombreReservations() const { return (int)m_reservations.size(); }
     int nombreArticles() const { return (int)m_articles.size(); }
-    const std::vector<Article*>& articles() const{ return m_articles;}
-    const std::vector<Reservation*>& reservations() const{ return m_reservations;}
+
+    const std::vector<Article*>& articles() const { return m_articles; }
+    const std::vector<Reservation*>& reservations() const { return m_reservations; }
+
+    const Article* article(int index) const {
+        if (index < 0 || index >= (int)m_articles.size()) return nullptr;
+        return m_articles[index];
+    }
 
 private:
     std::vector<Article*> m_articles;
     std::vector<Reservation*> m_reservations;
     int m_prochainId;
 };
+

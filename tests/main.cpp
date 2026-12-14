@@ -28,7 +28,10 @@ int main()
     p.ajouterArticle(baches);
     Article* gobelets = p.ajouterArticle(new ArticleConsommable("Gobelet", 100));
     verifier("1. quatre articles crees", 4, p.nombreArticles());
-
+for (int i = 0; i < p.nombreArticles(); ++i) {
+        const Article* a = p.article(i);
+        std::printf("Article %d : %s, stock %d\n", i, a->nom().c_str(), a->stockTotal());
+    }
     ResultatReservation r1 = p.reserver(chaises, 20, 10, 12);
     verifier("2. 20 chaises accordees", 20, r1.accordee);
     verifier("2. reste 30 chaises sur 10-12", 30, p.disponible(chaises, 10, 12));
