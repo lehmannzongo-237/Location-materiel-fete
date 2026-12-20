@@ -1,4 +1,5 @@
 #include "Planning.h"
+#include "Caution.h"
 #include <algorithm>
 
 Planning::~Planning()
@@ -85,4 +86,23 @@ std::vector<int> Planning::occupationDuMois(const Article* a, int premierJour, i
     for (int i = 0; i < nbJours; ++i)
         jours.push_back(occupation(a, premierJour + i));
     return jours;
+}
+
+
+ResultatRetour Planning::enregistrerRetour(int idReservation, int jourRetour, int casse, int penaliteParJour)
+{
+    ResultatRetour res = {false, 0, 0, 0, 0, 0};
+    for (Reservation* r : m_reservations) {
+        if (r->id == idReservation) {
+            r->retournee = true;
+            res.trouve = true;
+            res.joursRetard = jourRetour > r->fin ? jourRetour - r->fin : 0;
+            res.retenueRetard = RetenueRetard(res.joursRetard, penaliteParJour);
+            res.casse = casse > 0 ? casse : 0;
+            res.retenueTotale = res.retenueRetard + res.casse;
+            res.cautionRendue = CautionRendue(r->caution, res.retenueTotale);
+            return res;
+        }
+    }
+    return res;
 }

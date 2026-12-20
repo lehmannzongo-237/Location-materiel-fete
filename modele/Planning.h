@@ -1,6 +1,7 @@
 #pragma once
 #include "Article.h"
 #include "Reservation.h"
+#include "Retour.h"
 #include <vector>
 
 struct ResultatReservation {
@@ -25,6 +26,7 @@ public:
     ResultatReservation reserver(Article* a, int quantite, int debut, int fin, int caution = 0);
     bool annuler(int idReservation);
     int retourner(int idReservation, int retenue);
+        ResultatRetour enregistrerRetour(int idReservation, int jourRetour, int casse, int penaliteParJour);
     bool vendre(Article* a, int quantite);
 
     int nombreReservations() const { return (int)m_reservations.size(); }

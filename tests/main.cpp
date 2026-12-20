@@ -74,6 +74,19 @@ for (int i = 0; i < p.nombreArticles(); ++i) {
 
     p.annuler(r2.id); p.annuler(r3.id); p.annuler(r4.id); p.annuler(r5.id);
     verifier("10. plus aucune reservation", 0, p.nombreReservations());
+    
+    ResultatReservation r6 = p.reserver(tables, 2, 30, 31, 100);
+    ResultatRetour retard = p.enregistrerRetour(r6.id, 33, 25, 10);   
+    verifier("11. retour en retard : jours de retard", 2, retard.joursRetard);
+    verifier("11. retour en retard : retenue totale", 45, retard.retenueTotale);
+    verifier("11. retour en retard : caution rendue", 55, retard.cautionRendue);
+    ResultatReservation r7 = p.reserver(tables, 1, 40, 41, 80);
+    ResultatRetour aTemps = p.enregistrerRetour(r7.id, 41, 0, 10);    
+    verifier("11. retour a temps : caution rendue", 80, aTemps.cautionRendue);
+    ResultatRetour inconnu = p.enregistrerRetour(9999, 50, 0, 10);
+    verifier("11. retour inconnu : non trouve", 0, inconnu.trouve ? 1 : 0);
+    p.annuler(r6.id); p.annuler(r7.id);
+    verifier("11. plus aucune reservation apres les retours", 0, p.nombreReservations());
 
     std::printf("\n%d verifications sur %d reussies\n", g_reussies, g_total);
     return (g_reussies == g_total) ? 0 : 1;
