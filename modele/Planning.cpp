@@ -65,7 +65,7 @@ bool Planning::annuler(int idReservation)
 int Planning::retourner(int idReservation, int retenue)
 {
     for (Reservation* r : m_reservations) {
-        if (r->id == idReservation) {
+        if (r->id == idReservation && !r->retournee) {
             r->retournee = true;
             return std::max(0, r->caution - retenue);
         }
@@ -93,7 +93,7 @@ ResultatRetour Planning::enregistrerRetour(int idReservation, int jourRetour, in
 {
     ResultatRetour res = {false, 0, 0, 0, 0, 0};
     for (Reservation* r : m_reservations) {
-        if (r->id == idReservation) {
+        if (r->id == idReservation && !r->retournee) {
             r->retournee = true;
             res.trouve = true;
             res.joursRetard = jourRetour > r->fin ? jourRetour - r->fin : 0;
