@@ -9,6 +9,15 @@ struct ResultatReservation {
     int accordee;
     int manquant;
 };
+truct Demande {
+    Article* article;
+    int quantite;
+};
+
+struct Manque {
+    std::string article;
+    int quantite;
+};
 
 class Planning {
 public:
@@ -28,6 +37,7 @@ public:
     int retourner(int idReservation, int retenue);
         ResultatRetour enregistrerRetour(int idReservation, int jourRetour, int casse, int penaliteParJour);
     bool vendre(Article* a, int quantite);
+std::vector<Manque> reserverCommande(const std::vector<Demande>& demandes, int debut, int fin);
 
     int nombreReservations() const { return (int)m_reservations.size(); }
     int nombreArticles() const { return (int)m_articles.size(); }
