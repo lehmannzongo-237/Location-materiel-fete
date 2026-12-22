@@ -106,3 +106,23 @@ ResultatRetour Planning::enregistrerRetour(int idReservation, int jourRetour, in
     }
     return res;
 }
+std::vector<Manque> Planning::reserverCommande(const std::vector<Demande>& demandes, int debut, int fin)
+{
+    std::vector<Manque> manques;
+    if (fin < debut) return manques;
+
+    for (const Demande& d : demandes) {
+        if (d.quantite <= 0) continue;
+        int manquant = 0;
+        if (d.article->type() == TypeArticle::Consommable) {
+            int vendu = std::min(d.quantite, d.article->stockTotal());
+            vendre(d.article, vendu);
+            manquant = d.quantite - vendu;
+        } else {
+            manquant = reserver(d.article, d.quantite, debut, fin).manquant;
+        }
+        if (manquant > 0)
+            manques.push_back({d.article->nom(), manquant});
+    }
+    return manques;
+}
