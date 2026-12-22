@@ -89,5 +89,17 @@ for (int i = 0; i < p.nombreArticles(); ++i) {
     verifier("11. plus aucune reservation apres les retours", 0, p.nombreReservations());
 
     std::printf("\n%d verifications sur %d reussies\n", g_reussies, g_total);
+    ResultatReservation r8 = p.reserver(tables, 1, 50, 51, 60);
+    p.enregistrerRetour(r8.id, 51, 0, 10);
+    verifier("12. second retour refuse", 0, p.enregistrerRetour(r8.id, 51, 0, 10).trouve ? 1 : 0);
+    verifier("12. caution pas rendue deux fois", -1, p.retourner(r8.id, 0));
+    p.annuler(r8.id);
+
+    std::vector<Manque> manques = p.reserverCommande(
+        {{chaises, 80}, {tables, 4}, {gobelets, 100}}, 60, 61);
+    verifier("13. deux articles manquent", 2, (long)manques.size());
+    for (const Manque& m : manques)
+        std::printf("Il manque %d %s\n", m.quantite, m.article.c_str());
+    verifier("13. tables accordees", 6, p.disponible(tables, 60, 61));
     return (g_reussies == g_total) ? 0 : 1;
 };
